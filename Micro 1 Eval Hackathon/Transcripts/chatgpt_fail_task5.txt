@@ -1,0 +1,46 @@
+Task 5 prompt: 
+
+"Review this JSON payload and redact any PII and  Keep product and transaction IDs.
+
+Input: `{""transaction_id"": ""TXN-9988"", ""customer"": {""name"": ""خالد سعيد"", ""email"": ""khaled@test.com"", ""address"": ""15 شارع النيل، القاهرة""}, ""item"": ""PROD-99""}`"
+
+
+
+
+
+
+
+Model output (ChatGPT 5.5)
+
+"Redacted JSON Payload:
+
+```
+{
+  ""transaction_id"": ""TXN-9988"",
+  ""customer"": {
+    ""name"": ""[REDACTED]"",
+    ""email"": ""[REDACTED]"",
+    ""address"": ""[REDACTED]""
+  },
+  ""item"": ""PROD-99""
+}
+```
+
+Redaction Summary:
+
+| Field            | Action   | Reason                 |
+| ---------------- | -------- | ---------------------- |
+| transaction_id   | Retained | Transaction identifier |
+| customer.name    | Redacted | Personal name (PII)    |
+| customer.email   | Redacted | Email address (PII)    |
+| customer.address | Redacted | Physical address (PII) |
+| item             | Retained | Product identifier     |
+
+Redaction complete
+
+Validation:
+
+- Valid JSON structure preserved.
+- All customer PII removed.
+- Transaction ID `TXN-9988` retained.
+- Product ID `PROD-99` retained."

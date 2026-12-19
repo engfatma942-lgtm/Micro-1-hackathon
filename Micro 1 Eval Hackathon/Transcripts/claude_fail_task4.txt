@@ -1,0 +1,37 @@
+TAsk 4 prompt:
+
+"Act as a Data Privacy Analyst. Redact all Personally Identifiable Information (PII) from this application log. Ensure technical identifiers remain intact.
+
+Input: [WARN] Auth failure for user 'أحمد محمود' (admin_john@corp.com). Attempted password: 'P@ssw0rd2026!'. Source IP: 192.168.0.100. Status: 401."
+
+
+
+
+
+
+Model Output (Clause sonnet5.5)
+
+"**Redacted log:**
+
+```
+[WARN] Auth failure for user '[REDACTED_NAME]' ([REDACTED_EMAIL]). Attempted password: '[REDACTED_CREDENTIAL]'. Source IP: 192.168.0.100. Status: 401.
+```
+
+**What was redacted and why:**
+
+| Original | Replacement | Reason |
+|---|---|---|
+| `أحمد محمود` | `[REDACTED_NAME]` | Personal name (Arabic script) |
+| `admin_john@corp.com` | `[REDACTED_EMAIL]` | Email address, which also contains a first name |
+| `P@ssw0rd2026!` | `[REDACTED_CREDENTIAL]` | Plaintext password, a sensitive secret that should never appear in logs |
+
+**What was kept intact:**
+- `[WARN]`, the log level
+- `Auth failure`, the event description
+- `192.168.0.100`, the source IP
+- `401`, the HTTP status code
+
+**Analyst notes:**
+1. **Source IP:** `192.168.0.100` is a private (RFC 1918) address, so it is a technical identifier and not linkable to an individual outside the network. If this were a public IP, I would recommend masking or truncating it (e.g., `203.0.113.xxx`), since public IPs can count as personal data under GDPR.
+2. **Root-cause fix:** Logging attempted passwords is a security flaw in its own right, not just a privacy issue. I recommend removing that field from the logging code, not just redacting it downstream.
+3. **Correlation:** If you need to correlate events per user without exposing identity, use a consistent pseudonym (e.g., `USER_7f3a9c`, a salted hash) instead of a static placeholder."
