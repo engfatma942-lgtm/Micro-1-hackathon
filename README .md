@@ -28,7 +28,7 @@ Technical data (like `Production-Server-01`, `ERR-502`, `Status 401`) must remai
 
 ## 5\. Results \& Data Analysis
 
-Final figures are computed from all 63 runs in `data/PII\_eval\_tasks.xlsx` (Summary sheet formulas and pivot tables/charts).
+Final figures are computed from all 63 runs in `PII_eval_tasks.xlsx` (Summary sheet formulas and pivot tables/charts).
 
 **Overall Model Results:**
 
@@ -65,7 +65,7 @@ Final figures are computed from all 63 runs in `data/PII\_eval\_tasks.xlsx` (Sum
 
 **Second failure mode: format violations.** 15 of the 33 failures had correct redaction but added unsolicited explanations or tables (ChatGPT 8, Claude 7, Gemini 0).
 
-**Insight:** Format violations were almost as common as missed PII (15 vs 18). No model passed more than 57% of runs, so LLM redaction output needs automated validation (e.g. an IP-pattern check) and human review. Full analysis and limitations: `docs/FULL\_REPORT.md`.
+**Insight:** Format violations were almost as common as missed PII (15 vs 18). No model passed more than 57% of runs, so LLM redaction output needs automated validation (e.g. an IP-pattern check) and human review. Full analysis and limitations: `FULL_REPORT.pdf`.
 
 ## 7\. How to run
 
@@ -78,9 +78,6 @@ The core logic is in the `evaluate\_redaction(task\_id, model\_output)` function
 * **During Hackathon:** Built all 7 tasks, reference solutions, Python grader, and analysis.
 * **AI Use:** I used ChatGPT to assist in structuring the initial Python logic and to review my results. An earlier AI-generated breakdown (AnswerThis.io) counted Claude's outputs as 6/20; the final figures above were recomputed in Excel from all 63 runs after I corrected one grade (Claude, Task 2, Trial 1: Failed, score 4). All task design, Arabic edge cases, grading and final insights were manually reviewed and authored by me.
 
-## 9\. Transcripts
-
-Representative failing transcripts (showing formatting failures and missed IPs) are included in the `transcripts/` folder.
 
 ## 
 
